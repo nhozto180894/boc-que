@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bát Môn Thần Khóa</title>
+<meta name="claude:search" content="Công cụ tính ngày giờ tốt xấu theo Bát Môn Thần Khóa. Người dùng nhập ngày và giờ dương lịch, trang tự đổi sang âm lịch, đếm theo cửu cung để tìm cửa (môn) của ngày và giờ, rồi kết luận tốt hay xấu. Giao diện là bàn cửu cung 3×3 kiểu bàn Kỳ Môn Độn Giáp với quẻ bát quái, chữ Hán và tám cửa Hưu, Sinh, Thương, Đỗ, Cảnh, Tử, Kinh, Khai.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef0f2,#0f1114);--cell:light-dark(#fff,#1b1e22);--line:light-dark(#cfd3d8,#33383f);--ink:light-dark(#141414,#eceef1);--mute:light-dark(#6b7078,#9aa1ab);--red:light-dark(#d0021b,#ff5a5f);--orange:light-dark(#c75a00,#ffa14a);--green:light-dark(#1f8a3b,#4fd17a);--blue:light-dark(#2a93dc,#5bb6ff);--gold:light-dark(#9a7400,#e2b93b);--purple:light-dark(#3b2bb0,#a99bff);--soft:light-dark(#f6f7f8,#22262b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+.hz{font-family:"Noto Serif SC","Songti SC","SimSun",serif}
+main{max-width:1180px;margin:0 auto;padding:16px 14px 48px}
+h1,h2{line-height:1.08;margin:0}
+button,input{font:inherit}
+button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="sn"><style>
+html{scroll-padding-top:60px}
+.sn-bar{position:sticky;top:0;z-index:1000;display:flex;align-items:center;gap:8px;height:52px;padding:0 8px;background:light-dark(rgba(255,255,255,.94),rgba(20,17,16,.94));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid light-dark(#eadfd8,#2e2725);font:600 15px/1.2 "Be Vietnam Pro",system-ui,sans-serif;color:light-dark(#1d1715,#f3ece6)}
+.sn-btn{all:unset;box-sizing:border-box;flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:10px;cursor:pointer;color:inherit}
+.sn-btn:hover{background:light-dark(#f5ebe6,#2a2220)}
+.sn-btn:focus-visible,.sn-link:focus-visible,.sn-home:focus-visible{outline:3px solid #e3a72f;outline-offset:1px}
+.sn-burger{width:22px;height:16px;position:relative;display:block}
+.sn-burger i{position:absolute;left:0;right:0;height:2px;border-radius:2px;background:currentColor;transition:transform .2s,opacity .2s}
+.sn-burger i:nth-child(1){top:0}.sn-burger i:nth-child(2){top:7px}.sn-burger i:nth-child(3){top:14px}
+.sn-open .sn-burger i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.sn-open .sn-burger i:nth-child(2){opacity:0}
+.sn-open .sn-burger i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.sn-home{color:inherit;text-decoration:none;display:flex;align-items:center;gap:8px;border-radius:8px;padding:4px 6px 4px 2px;flex:none}
+.sn-seal{width:28px;height:28px;border-radius:6px;background:#a8201a;color:#fff;display:grid;place-items:center;font:700 15px/1 "Noto Serif SC","Songti SC",serif}
+.sn-cur{margin-left:auto;padding-right:6px;font-weight:500;font-size:14px;color:light-dark(#6b5f59,#b3a69e);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:420px){.sn-home b{display:none}}
+.sn-shade{position:fixed;inset:0;z-index:1001;background:rgba(0,0,0,.42);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.sn-drawer{position:fixed;top:0;bottom:0;left:0;z-index:1002;width:min(330px,86vw);background:light-dark(#fff,#1a1514);color:light-dark(#1d1715,#f3ece6);box-shadow:4px 0 30px rgba(0,0,0,.25);transform:translateX(-100%);visibility:hidden;transition:transform .25s ease,visibility .25s;display:flex;flex-direction:column;overflow-y:auto;font:16px/1.4 "Be Vietnam Pro",system-ui,sans-serif}
+.sn-open .sn-shade{opacity:1;visibility:visible}
+.sn-open .sn-drawer{transform:none;visibility:visible}
+.sn-head{display:flex;align-items:center;justify-content:space-between;padding:10px 8px 10px 18px;background:#a8201a;color:#fff}
+.sn-head span{font-weight:800;font-size:18px}
+.sn-head .sn-btn:hover{background:rgba(255,255,255,.15)}
+.sn-list{list-style:none;margin:0;padding:10px}
+.sn-link{display:block;padding:12px 14px;border-radius:10px;color:inherit;text-decoration:none;border-left:4px solid transparent;margin-bottom:4px}
+.sn-link:hover{background:light-dark(#faf3ef,#261f1d)}
+.sn-link b{display:block;font-weight:600;font-size:16px}
+.sn-link small{display:block;font-size:13.5px;color:light-dark(#6b5f59,#b3a69e);margin-top:2px}
+.sn-link[aria-current=page]{background:light-dark(#fbeceb,#2a1615);border-left-color:#a8201a}
+.sn-link[aria-current=page] b{color:light-dark(#a8201a,#ff7b6e)}
+.sn-foot{margin-top:auto;padding:14px 18px;font-size:13px;color:light-dark(#6b5f59,#b3a69e)}
+</style>
+<div class="sn-bar">
+ <button class="sn-btn" id="sn-btn" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="sn-drawer"><span class="sn-burger"><i></i><i></i><i></i></span></button>
+ <a class="sn-home" href="index.html"><span class="sn-seal">易</span><b>Huyền học</b></a>
+ <span class="sn-cur">Bát Môn Thần Khóa</span>
+</div>
+<div class="sn-shade"></div>
+<nav class="sn-drawer" id="sn-drawer" aria-label="Các trang" aria-hidden="true">
+ <div class="sn-head"><span>Các trang</span><button class="sn-btn" id="sn-x" type="button" aria-label="Đóng menu"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
+ <ul class="sn-list"><li><a class="sn-link" href="index.html"><b>Mục lục</b><small>Trang chủ, danh sách các công cụ</small></a></li><li><a class="sn-link" href="boc-que-kinh-dich.html"><b>Bốc quẻ Kinh Dịch</b><small>Gieo xu, lập quẻ, tra 64 quẻ</small></a></li><li><a class="sn-link" href="bat-mon-than-khoa.html" aria-current="page"><b>Bát Môn Thần Khóa</b><small>Ngày giờ tốt xấu theo cửu cung</small></a></li><li><a class="sn-link" href="nap-am.html"><b>Nạp âm lục thập hoa giáp</b><small>Can chi, tứ trụ, cung mệnh</small></a></li><li><a class="sn-link" href="nap-giap-dot-ngon-tay.html"><b>Nạp giáp bấm đốt tay</b><small>Bấm tay trái ra hành của tuổi</small></a></li></ul>
+ <p class="sn-foot">Giữ tất cả các file trong cùng một thư mục để các liên kết hoạt động.</p>
+</nav>
+<script>
+(()=>{const r=document.getElementById('sn'),b=document.getElementById('sn-btn'),x=document.getElementById('sn-x'),s=r.querySelector('.sn-shade'),d=r.querySelector('.sn-drawer');
+function set(o){r.classList.toggle('sn-open',o);b.setAttribute('aria-expanded',o);d.setAttribute('aria-hidden',!o);document.documentElement.style.overflow=o?'hidden':'';
+ if(o)setTimeout(()=>(d.querySelector('[aria-current]')||d.querySelector('a')).focus(),60);else b.focus()}
+b.onclick=()=>set(!r.classList.contains('sn-open'));x.onclick=()=>set(false);s.onclick=()=>set(false);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&r.classList.contains('sn-open'))set(false)});})();
+</script>
+</div>
+
+<main>
+
+<style>
+header{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 20px;margin:6px 0 14px}
+header h1{font-size:clamp(32px,6vw,48px);font-weight:800;letter-spacing:-.01em}
+header h1 .hz{color:var(--red);font-weight:700;margin-left:6px;font-size:.8em}
+header p{margin:4px 0 0;color:var(--mute);max-width:60ch}
+.inp{display:flex;flex-wrap:wrap;gap:10px;align-items:end;background:var(--cell);border:1px solid var(--line);border-radius:6px;padding:12px;margin-bottom:14px}
+.inp label{display:grid;gap:4px;font-size:14px;color:var(--mute);font-weight:500}
+.inp input{font-size:16px;padding:10px 12px;min-height:46px;border:1px solid var(--line);border-radius:4px;background:var(--soft);color:var(--ink)}
+.btn{min-height:46px;padding:0 16px;border-radius:4px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font-weight:600;cursor:pointer}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+.lunar{flex:1 1 220px;font-size:15px;line-height:1.4}
+.lunar b{font-size:20px;display:block;color:var(--ink)}
+.lunar span{color:var(--mute)}
+</style>
+<header>
+  <div>
+    <h1>Bát Môn Thần Khóa <span class="hz">八门神课</span></h1>
+    <p>Nhập ngày giờ dương lịch. Trang tự đổi sang âm lịch, đếm cửu cung theo ghi chép của bạn và cho biết ngày, giờ rơi vào cửa nào.</p>
+  </div>
+</header>
+<form class="inp" id="f">
+  <label>Ngày dương lịch<input type="date" id="dIn" required></label>
+  <label>Giờ dương lịch<input type="time" id="tIn" required></label>
+  <button class="btn" type="button" id="now">Bây giờ</button>
+  <div class="lunar" id="lun"></div>
+</form>
+
+<style>
+.wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--line);border:4px solid var(--line);border-radius:4px}
+.c{background:var(--cell);padding:8px 8px 9px;position:relative;display:flex;flex-direction:column;gap:2px;min-height:178px;transition:box-shadow .2s}
+.c .top{display:flex;align-items:flex-start;gap:5px}
+.tri{width:30px;flex:none;display:grid;gap:3px;padding-top:4px}
+.tri i{display:flex;gap:4px;height:4px}.tri i b{flex:1;background:var(--ink)}
+.num{font-size:28px;font-weight:700;line-height:1}
+.pal{font-size:12px;line-height:1.2;margin-left:auto;text-align:right;color:var(--green);font-weight:600}
+.pal .hz{display:block;font-size:22px;color:var(--ink);font-weight:500}
+.door{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin-top:2px}
+.door .hz{font-size:clamp(24px,4.2vw,36px);font-weight:700;line-height:1.1}
+.door small{font-size:13px;font-weight:600}
+.rt{align-self:flex-start;font-size:12px;font-weight:700;padding:2px 7px;border-radius:3px;color:#fff}
+.meta{font-size:12px;color:var(--gold);font-weight:600;line-height:1.3}
+.cnt{font-size:12px;color:var(--mute);line-height:1.35}
+.cnt b{color:var(--ink);font-weight:600}
+.tags{position:absolute;top:6px;right:6px;display:flex;gap:4px}
+.tag{font-size:11px;font-weight:800;padding:2px 6px;border-radius:3px;color:#fff}
+.tag.d{background:var(--blue)}.tag.h{background:var(--purple)}
+.c.isD{box-shadow:inset 0 0 0 3px var(--blue)}
+.c.isH{box-shadow:inset 0 0 0 3px var(--purple)}
+.c.isD.isH{box-shadow:inset 0 0 0 3px var(--blue),inset 0 0 0 6px var(--purple)}
+.c.isD .pal,.c.isH .pal{visibility:hidden}
+.ctr{align-items:center;justify-content:center;text-align:center;gap:6px}
+.ctr .n5{position:absolute;top:6px;left:9px;font-size:28px;font-weight:700}
+.ctr .ld{font-size:clamp(28px,5vw,40px);font-weight:800;line-height:1}
+.ctr .lm{font-size:13px;color:var(--mute)}
+.nav{display:flex;align-items:center;gap:10px}
+.arr{width:44px;height:44px;border:0;background:none;color:var(--blue);font-size:38px;line-height:1;cursor:pointer;border-radius:4px}
+.ctr .gz{font-size:13px;color:var(--purple);font-weight:600}
+@media(max-width:520px){.c{padding:6px 5px 7px;min-height:160px}.num{font-size:22px}.tri{width:22px;gap:2px}.tri i{height:3px;gap:3px}.pal .hz{font-size:17px}.pal{font-size:10px}.door small{font-size:11px}.cnt,.meta{font-size:11px}.rt{font-size:11px;padding:1px 5px}.ctr .n5{font-size:20px}}
+</style>
+<div class="wrap">
+<section>
+  <div class="board" id="board" aria-label="Bàn cửu cung Bát Môn"></div>
+</section>
+
+<style>
+.res{display:grid;gap:12px}
+.card{background:var(--cell);border:1px solid var(--line);border-radius:6px;padding:14px}
+.card h2{font-size:20px;font-weight:700;margin-bottom:8px}
+.verd{border-top:6px solid var(--red)}
+.verd .big{font-size:clamp(22px,3.4vw,28px);font-weight:800;line-height:1.2;margin:0 0 10px}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.pill.n{border-left-color:var(--gold)}
+.pill{background:var(--soft);border-radius:4px;padding:10px;border-left:5px solid var(--blue)}
+.pill.h{border-left-color:var(--purple)}
+.pill .k{font-size:13px;color:var(--mute)}
+.pill .v{font-size:19px;font-weight:700;line-height:1.25}
+.pill .s{font-size:14px;font-weight:700}
+.note{font-size:13px;color:var(--mute);margin:10px 0 0}
+</style>
+<section class="res">
+  <div class="card verd" id="verd"></div>
+</section>
+</div>
+
+<style>
+.lower{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
+@media(max-width:860px){.lower{grid-template-columns:minmax(0,1fr)}}
+.hours{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+@media(min-width:520px){.hours{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.hr{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:8px 10px;border:1px solid var(--line);border-radius:4px;background:var(--soft);cursor:pointer;text-align:left;color:var(--ink);min-height:44px}
+.hr.on{border:2px solid var(--purple);background:var(--cell)}
+.hr .a{font-weight:700;font-size:15px}.hr .b{font-size:12px;color:var(--mute)}.hr .r{font-size:13px;font-weight:700}
+ol.steps{margin:0;padding-left:22px;display:grid;gap:8px}
+ol.steps li::marker{font-weight:800;color:var(--red)}
+.seq{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.seq span{font-size:12px;padding:2px 6px;border-radius:3px;background:var(--soft);border:1px solid var(--line)}
+.seq span.end{background:var(--blue);color:#fff;border-color:var(--blue)}
+.seq.h span.end{background:var(--purple);border-color:var(--purple)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--mute);font-size:13px}
+.leg{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:14px;margin-top:4px}
+.leg span{display:flex;align-items:center;gap:6px}
+</style>
+<div class="lower">
+  <div class="card"><h2>12 giờ trong ngày</h2><p class="note" style="margin:0 0 10px">Giờ Tý khởi tại cửa của ngày, đếm thuận chiều kim đồng hồ. Chạm vào một giờ để xem trên bàn.</p><div class="hours" id="hours"></div></div>
+  <div class="card"><h2>Cách tính cho ngày này</h2><ol class="steps" id="steps"></ol></div>
+  <div class="card"><h2>Nạp âm ngày theo mùa</h2><div id="wx"></div></div>
+  <div class="card"><h2>Ký hiệu</h2>
+    <div class="leg" id="leg"></div>
+    <p class="note">Giờ địa chi: Tý 23–1h, Sửu 1–3h, Dần 3–5h, Mão 5–7h, Thìn 7–9h, Tỵ 9–11h, Ngọ 11–13h, Mùi 13–15h, Thân 15–17h, Dậu 17–19h, Tuất 19–21h, Hợi 21–23h.</p>
+    <p class="note">Đổi âm lịch theo múi giờ Việt Nam (UTC+7). Từ 23h đến 24h vẫn tính là giờ Tý của ngày đang nhập. Tháng nhuận dùng số của tháng đó.</p>
+  </div>
+</div>
+</main>
+
+<script>
+{
+// ---------- Âm lịch (thuật toán Hồ Ngọc Đức, múi giờ +7) ----------
+const F=Math.floor,PI=Math.PI,TZ=7;
+function jdFromDate(d,m,y){const a=F((14-m)/12),yy=y+4800-a,mm=m+12*a-3;let jd=d+F((153*mm+2)/5)+365*yy+F(yy/4)-F(yy/100)+F(yy/400)-32045;if(jd<2299161)jd=d+F((153*mm+2)/5)+365*yy+F(yy/4)-32083;return jd}
+function newMoon(k){const T=k/1236.85,T2=T*T,T3=T2*T,dr=PI/180;let Jd1=2415020.75933+29.53058868*k+0.0001178*T2-0.000000155*T3;Jd1+=0.00033*Math.sin((166.56+132.87*T-0.009173*T2)*dr);const M=359.2242+29.10535608*k-0.0000333*T2-0.00000347*T3,Mpr=306.0253+385.81691806*k+0.0107306*T2+0.00001236*T3,Fa=21.2964+390.67050646*k-0.0016528*T2-0.00000239*T3,s=Math.sin;let C1=(0.1734-0.000393*T)*s(M*dr)+0.0021*s(2*dr*M);C1-=0.4068*s(Mpr*dr)+0.0161*s(dr*2*Mpr);C1-=0.0004*s(dr*3*Mpr);C1+=0.0104*s(dr*2*Fa)-0.0051*s(dr*(M+Mpr));C1-=0.0074*s(dr*(M-Mpr))+0.0004*s(dr*(2*Fa+M));C1-=0.0004*s(dr*(2*Fa-M))-0.0006*s(dr*(2*Fa+Mpr));C1+=0.0010*s(dr*(2*Fa-Mpr))+0.0005*s(dr*(2*Mpr+M));const dt=T<-11?0.001+0.000839*T+0.0002261*T2-0.00000845*T3-0.000000081*T*T3:-0.000278+0.000265*T+0.000262*T2;return F(Jd1+C1-dt+0.5+TZ/24)}
+function sunLong(jdn){const T=(jdn-2451545.5-TZ/24)/36525,T2=T*T,dr=PI/180,M=357.52910+35999.05030*T-0.0001559*T2-0.00000048*T*T2,L0=280.46645+36000.76983*T+0.0003032*T2;let DL=(1.914600-0.004817*T-0.000014*T2)*Math.sin(dr*M);DL+=(0.019993-0.000101*T)*Math.sin(dr*2*M)+0.000290*Math.sin(dr*3*M);let L=(L0+DL)*dr;L=L-PI*2*F(L/(PI*2));return F(L/PI*6)}
+function month11(y){const off=jdFromDate(31,12,y)-2415021,k=F(off/29.530588853);let nm=newMoon(k);if(sunLong(nm)>=9)nm=newMoon(k-1);return nm}
+function leapOff(a11){const k=F((a11-2415021.076998695)/29.530588853+0.5);let last=0,i=1,arc=sunLong(newMoon(k+i));do{last=arc;i++;arc=sunLong(newMoon(k+i))}while(arc!=last&&i<14);return i-1}
+function toLunar(d,m,y){const dn=jdFromDate(d,m,y),k=F((dn-2415021.076998695)/29.530588853);let ms=newMoon(k+1),kk=k+1;if(ms>dn){ms=newMoon(k);kk=k}let a11=month11(y),b11=a11,ly;if(a11>=ms){ly=y;a11=month11(y-1)}else{ly=y+1;b11=month11(y+1)}const ld=dn-ms+1,diff=F((ms-a11)/29);let leap=0,lm=diff+11;if(b11-a11>365){const lo=leapOff(a11);if(diff>=lo){lm=diff+10;if(diff==lo)leap=1}}if(lm>12)lm-=12;if(lm>=11&&diff<4)ly-=1;const len=newMoon(kk+1)-ms;return{d:ld,m:lm,y:ly,leap,len,jd:dn}}
+
+// ---------- Dữ liệu theo ghi chép ----------
+const CAN=['Giáp','Ất','Bính','Đinh','Mậu','Kỷ','Canh','Tân','Nhâm','Quý'];
+const CHI=['Tý','Sửu','Dần','Mão','Thìn','Tỵ','Ngọ','Mùi','Thân','Dậu','Tuất','Hợi'];
+const HRS=['23–1h','1–3h','3–5h','5–7h','7–9h','9–11h','11–13h','13–15h','15–17h','17–19h','19–21h','21–23h'];
+const RATE={'++':{t:'Cực tốt',c:'var(--red)',s:2},'+':{t:'Tốt vừa',c:'var(--orange)',s:1},'0':{t:'Bình thường',c:'var(--mute)',s:0},'-':{t:'Xấu',c:'#5a5f66',s:-1},'--':{t:'Rất xấu',c:'#151515',s:-2}};
+const SYM={'++':'++','+':'+','0':'0','-':'−','--':'− −'};
+// thứ tự đếm thuận chiều kim đồng hồ, bắt đầu từ Khảm
+const P=[
+ {n:1,q:'Khảm',qh:'坎',door:'Hưu',dh:'休门',r:'0',chi:'Tý',mo:'Tháng 11, 12',el:'Thủy',tri:[0,1,0],g:[2,1]},
+ {n:8,q:'Cấn',qh:'艮',door:'Sinh (Sanh)',dh:'生门',r:'++',chi:'Sửu, Dần',mo:'Tháng 1',el:'Thổ',tri:[0,0,1],g:[2,0]},
+ {n:3,q:'Chấn',qh:'震',door:'Thương',dh:'伤门',r:'-',chi:'Mão',mo:'Tháng 2, 3',el:'Mộc',tri:[1,0,0],g:[1,0]},
+ {n:4,q:'Tốn',qh:'巽',door:'Đỗ',dh:'杜门',r:'-',chi:'Thìn, Tỵ',mo:'Tháng 4',el:'Mộc',tri:[0,1,1],g:[0,0]},
+ {n:9,q:'Ly',qh:'離',door:'Cảnh (Kiển)',dh:'景门',r:'+',chi:'Ngọ',mo:'Tháng 5, 6',el:'Hỏa',tri:[1,0,1],g:[0,1]},
+ {n:2,q:'Khôn',qh:'坤',door:'Tử',dh:'死门',r:'--',chi:'Mùi, Thân',mo:'Tháng 7',el:'Thổ',tri:[0,0,0],g:[0,2]},
+ {n:7,q:'Đoài',qh:'兌',door:'Kinh',dh:'惊门',r:'-',chi:'Dậu',mo:'Tháng 8, 9',el:'Kim',tri:[1,1,0],g:[1,2]},
+ {n:6,q:'Càn',qh:'乾',door:'Khai',dh:'开门',r:'++',chi:'Tuất, Hợi',mo:'Tháng 10',el:'Kim',tri:[1,1,1],g:[2,2]}
+];
+const START={1:1,2:2,3:2,4:3,5:4,6:4,7:5,8:6,9:6,10:7,11:0,12:0};
+const SEASON={xuan:{n:'Mùa xuân',v:{Mộc:'Vượng',Hỏa:'Tướng',Thủy:'Hưu',Kim:'Tù',Thổ:'Tử'}},ha:{n:'Mùa hạ',v:{Hỏa:'Vượng',Thổ:'Tướng',Mộc:'Hưu',Thủy:'Tù',Kim:'Tử'}},thu:{n:'Mùa thu',v:{Kim:'Vượng',Thủy:'Tướng',Thổ:'Hưu',Hỏa:'Tù',Mộc:'Tử'}},dong:{n:'Mùa đông',v:{Thủy:'Vượng',Mộc:'Tướng',Kim:'Hưu',Thổ:'Tù',Hỏa:'Tử'}},tq:{n:'18 ngày cuối tháng tứ quý',v:{Thổ:'Vượng',Kim:'Tướng',Hỏa:'Hưu',Mộc:'Tù',Thủy:'Tử'}}};
+const NA=['Hải Trung Kim','Lư Trung Hỏa','Đại Lâm Mộc','Lộ Bàng Thổ','Kiếm Phong Kim','Sơn Đầu Hỏa','Giản Hạ Thủy','Thành Đầu Thổ','Bạch Lạp Kim','Dương Liễu Mộc','Tuyền Trung Thủy','Ốc Thượng Thổ','Tích Lịch Hỏa','Tùng Bách Mộc','Trường Lưu Thủy','Sa Trung Kim','Sơn Hạ Hỏa','Bình Địa Mộc','Bích Thượng Thổ','Kim Bạch Kim','Phú Đăng Hỏa','Thiên Hà Thủy','Đại Trạch Thổ','Thoa Xuyến Kim','Tang Đố Mộc','Đại Khê Thủy','Sa Trung Thổ','Thiên Thượng Hỏa','Thạch Lựu Mộc','Đại Hải Thủy'];
+const WXC={Vượng:'var(--red)',Tướng:'var(--red)',Hưu:'var(--mute)',Tù:'#5a5f66',Tử:'#151515'};
+const WXR={Vượng:'Tốt',Tướng:'Tốt',Hưu:'Bình thường',Tù:'Xấu',Tử:'Rất xấu'};
+
+const $=id=>document.getElementById(id);
+const dIn=$('dIn'),tIn=$('tIn');
+const pad=n=>String(n).padStart(2,'0');
+const tri=t=>'<div class="tri" aria-hidden="true">'+[2,1,0].map(i=>'<i>'+(t[i]?'<b></b>':'<b></b><b></b>')+'</i>').join('')+'</div>';
+const badge=r=>`<span class="rt" style="background:${RATE[r].c}">${SYM[r]} ${RATE[r].t}</span>`;
+let hourSel=null;
+
+function setNow(){const n=new Date();dIn.value=`${n.getFullYear()}-${pad(n.getMonth()+1)}-${pad(n.getDate())}`;tIn.value=`${pad(n.getHours())}:${pad(n.getMinutes())}`;hourSel=null;run()}
+function shiftDay(k){const [y,m,d]=dIn.value.split('-').map(Number);const t=new Date(y,m-1,d+k);dIn.value=`${t.getFullYear()}-${pad(t.getMonth()+1)}-${pad(t.getDate())}`;run()}
+
+function run(){
+  if(!dIn.value)return;
+  const [y,m,d]=dIn.value.split('-').map(Number);
+  const [hh]=(tIn.value||'00:00').split(':').map(Number);
+  const L=toLunar(d,m,y);
+  const hChi=hourSel!=null?hourSel:F(((hh+1)%24)/2);
+  const st=START[L.m],di=(st+L.d-1)%8,hi=(di+hChi)%8;
+  const dCan=(L.jd+9)%10,dChi=(L.jd+1)%12;
+  const yG=CAN[(L.y+6)%10]+' '+CHI[(L.y+8)%12],mG=CAN[(L.y*12+L.m+3)%10]+' '+CHI[(L.m+1)%12],dG=CAN[dCan]+' '+CHI[dChi],hG=CAN[(dCan*2+hChi)%10]+' '+CHI[hChi];
+  const naN=NA[F(((L.jd+49)%60)/2)],naE=naN.split(' ').pop();
+  const sk=(L.m%3===0&&L.d>L.len-18)?'tq':L.m<=3?'xuan':L.m<=6?'ha':L.m<=9?'thu':'dong',S=SEASON[sk],naS=S.v[naE];
+  const mName='tháng '+L.m+(L.leap?' (nhuận)':'');
+
+  $('lun').innerHTML=`<b>Âm lịch: ${L.d}/${L.m}${L.leap?' nhuận':''}/${L.y}</b><span>Ngày ${dG} (${naN}) · tháng ${mG} · năm ${yG} · giờ ${hG}</span>`;
+
+  // bàn cửu cung
+  const cells=Array(9);
+  P.forEach((p,i)=>{
+    const days=[];for(let x=1;x<=L.len;x++)if((st+x-1)%8===i)days.push(x);
+    const hrs=CHI.filter((c,j)=>(di+j)%8===i);
+    const isD=i===di,isH=i===hi,col=RATE[p.r].s>0?'var(--red)':'var(--ink)';
+    cells[p.g[0]*3+p.g[1]]=`<div class="c${isD?' isD':''}${isH?' isH':''}">
+      <div class="tags">${isD?'<span class="tag d">NGÀY</span>':''}${isH?'<span class="tag h">GIỜ</span>':''}</div>
+      <div class="top">${tri(p.tri)}<span class="num">${p.n}</span><span class="pal"><span class="hz">${p.qh}</span>${p.q}</span></div>
+      <div class="door"><span class="hz" style="color:${col}">${p.dh}</span><small style="color:${col}">${p.door}</small></div>
+      ${badge(p.r)}
+      <div class="meta">${p.chi} · ${p.mo}</div>
+      <div class="cnt">Ngày ${days.map(x=>x===L.d?`<b>${x}</b>`:x).join(', ')}</div>
+      <div class="cnt">Giờ ${hrs.map(c=>c===CHI[hChi]?`<b>${c}</b>`:c).join(', ')}</div>
+    </div>`;
+  });
+  cells[4]=`<div class="c ctr"><span class="n5">5</span>
+    <div class="lm">Âm lịch</div><div class="ld">${L.d}/${L.m}</div><div class="gz">${dG}</div>
+    <div class="nav"><button class="arr" id="prev" aria-label="Ngày trước">‹</button><span class="lm">ngày</span><button class="arr" id="next" aria-label="Ngày sau">›</button></div></div>`;
+  $('board').innerHTML=cells.join('');
+  $('prev').onclick=()=>shiftDay(-1);$('next').onclick=()=>shiftDay(1);
+
+  // kết luận
+  const D=P[di],H=P[hi],sum=RATE[D.r].s+RATE[H.r].s;
+  let adv,ac;
+  if(RATE[D.r].s===-2||RATE[H.r].s===-2){adv='Rơi vào Tử môn, nên tránh khởi sự.';ac='#151515'}
+  else if(sum>=3){adv='Ngày tốt, giờ tốt: phù hợp để khởi sự thuận lợi.';ac='var(--red)'}
+  else if(sum>=1){adv='Khá thuận, có thể tiến hành.';ac='var(--orange)'}
+  else if(sum===0){adv='Bình thường, không nổi bật tốt hay xấu.';ac='var(--mute)'}
+  else {adv='Chưa thuận, nên chọn giờ hoặc ngày khác.';ac='#5a5f66'}
+  $('verd').style.borderTopColor=ac;
+  $('verd').innerHTML=`<h2>Kết luận</h2><p class="big">Ngày ${L.d}/${L.m} âm lịch, giờ ${CHI[hChi]}: ${adv}</p>
+   <div class="row2">
+    <div class="pill"><div class="k">Ngày ${L.d}/${mName}</div><div class="v">${D.door} môn</div><div class="s" style="color:${RATE[D.r].c}">${SYM[D.r]} ${RATE[D.r].t}</div></div>
+    <div class="pill h"><div class="k">Giờ ${CHI[hChi]} (${HRS[hChi]})</div><div class="v">${H.door} môn</div><div class="s" style="color:${RATE[H.r].c}">${SYM[H.r]} ${RATE[H.r].t}</div></div>
+    <div class="pill n"><div class="k">Nạp âm ngày ${dG}</div><div class="v">${naN}</div><div class="s" style="color:${WXC[naS]}">${naE} ${naS.toLowerCase()} (${WXR[naS]})</div></div>
+   </div>
+   <p class="note" style="color:var(--ink)">${naS==='Vượng'||naS==='Tướng'?'Yếu tố khách quan theo mùa cũng giúp cho ngày này tốt.':naS==='Hưu'?'Yếu tố khách quan theo mùa ở mức bình thường.':'Yếu tố khách quan theo mùa không thuận cho ngày này.'}</p>
+   <p class="note">Câu kết luận gộp là gợi ý từ mức tốt xấu của ngày và giờ; từng mức lấy đúng theo bảng ghi chép.</p>`;
+
+  // 12 giờ
+  $('hours').innerHTML=CHI.map((c,j)=>{const p=P[(di+j)%8];return `<button type="button" class="hr${j===hChi?' on':''}" data-h="${j}"><span class="a">${c} <span class="b">${HRS[j]}</span></span><span class="b">${p.door} môn</span><span class="r" style="color:${RATE[p.r].c}">${SYM[p.r]} ${RATE[p.r].t}</span></button>`}).join('');
+  $('hours').querySelectorAll('.hr').forEach(b=>b.onclick=()=>{hourSel=+b.dataset.h;run()});
+
+  // các bước
+  const seqD=[];for(let x=1;x<=L.d;x++)seqD.push(`<span${x===L.d?' class="end"':''}>${x} ${P[(st+x-1)%8].q}</span>`);
+  const seqH=[];for(let j=0;j<=hChi;j++)seqH.push(`<span${j===hChi?' class="end"':''}>${CHI[j]} ${P[(di+j)%8].q}</span>`);
+  $('steps').innerHTML=`
+   <li>Đổi sang âm lịch: ${pad(d)}/${pad(m)}/${y} dương lịch là <b>ngày ${L.d}/${mName}/${L.y}</b> âm lịch.</li>
+   <li>Tháng ${L.m} nằm ở cung <b>${P[st].chi} (quẻ ${P[st].q})</b>. Ngày 1 khởi tại ${P[st].q}, đếm thuận chiều kim đồng hồ đến ngày ${L.d}:<div class="seq">${seqD.join('')}</div>Ngày ${L.d} rơi vào <b>${D.door} môn: ${RATE[D.r].t}</b>.</li>
+   <li>Giờ ${hourSel!=null?'đã chọn':'lúc '+tIn.value} là <b>giờ ${CHI[hChi]}</b>. Khởi giờ Tý tại ${D.door} môn (${D.q}), đếm thuận đến giờ ${CHI[hChi]}:<div class="seq h">${seqH.join('')}</div>Giờ ${CHI[hChi]} rơi vào <b>${H.door} môn: ${RATE[H.r].t}</b>.</li>`;
+
+  // nạp âm ngày theo mùa
+  $('wx').innerHTML=`<ol class="steps">
+   <li>Tháng ${L.m} âm lịch${sk==='tq'?`, ngày ${L.d} thuộc 18 ngày cuối tháng tứ quý`:` thuộc <b>${S.n.toLowerCase()}</b>`}: ${Object.entries(S.v).map(([k,v])=>k+' '+v.toLowerCase()).join(', ')}.</li>
+   <li>Ngày ${L.d} là ngày <b>${dG}</b>, nạp âm <b>${naN}</b>, thuộc hành <b>${naE}</b>.</li>
+   <li>Hành ${naE} trong ${sk==='tq'?'tứ quý':S.n.toLowerCase()} là <b style="color:${WXC[naS]}">${naS}: ${WXR[naS].toLowerCase()}</b>.</li></ol>
+   <p class="note">Chỉ tính nạp âm của ngày, không tính của giờ. Vượng, tướng: tốt · hưu: bình thường · tù: xấu · tử: rất xấu.</p>`;
+}
+
+$('leg').innerHTML=Object.keys(RATE).map(r=>`<span><span class="rt" style="background:${RATE[r].c}">${SYM[r]}</span>${RATE[r].t}</span>`).join('')+'<span><span class="tag d">NGÀY</span>cửa của ngày</span><span><span class="tag h">GIỜ</span>cửa của giờ</span>';
+dIn.onchange=()=>run();tIn.onchange=()=>{hourSel=null;run()};tIn.oninput=tIn.onchange;
+$('now').onclick=setNow;
+$('f').onsubmit=e=>{e.preventDefault();run()};
+setNow();
+}
+</script>
+</body>
+</html>

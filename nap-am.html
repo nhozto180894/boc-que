@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tính nạp âm lục thập hoa giáp</title>
+<meta name="claude:search" content="Công cụ tính can chi và ngũ hành nạp âm theo lục thập hoa giáp cho năm, tháng, ngày, giờ. Người dùng nhập ngày dương lịch hoặc âm lịch (có tháng nhuận) cùng giờ, trang đổi lịch và hiện bốn trụ với nạp âm, kèm cung mệnh nam nữ và bảng 60 hoa giáp. Giao diện dải đỏ son, thẻ màu theo ngũ hành. Còn gọi là lịch vạn niên, tra mệnh, bát tự.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141110);--ink:light-dark(#1d1715,#f3ece6);--mute:light-dark(#6b5f59,#b3a69e);--red:light-dark(#9e1b1b,#7a1414);--gold:#e3a72f;--line:light-dark(#eadfd8,#2e2725);--card:light-dark(#faf6f3,#1e1a18);
+--Kim:light-dark(#6f7680,#aab2bd);--Moc:light-dark(#2b7d45,#5cc07c);--Thuy:light-dark(#1c58a0,#6aa6ef);--Hoa:light-dark(#c62b26,#ff6f5e);--Tho:light-dark(#a0701f,#e0a94e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2{line-height:1.08;margin:0}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="sn"><style>
+html{scroll-padding-top:60px}
+.sn-bar{position:sticky;top:0;z-index:1000;display:flex;align-items:center;gap:8px;height:52px;padding:0 8px;background:light-dark(rgba(255,255,255,.94),rgba(20,17,16,.94));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid light-dark(#eadfd8,#2e2725);font:600 15px/1.2 "Be Vietnam Pro",system-ui,sans-serif;color:light-dark(#1d1715,#f3ece6)}
+.sn-btn{all:unset;box-sizing:border-box;flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:10px;cursor:pointer;color:inherit}
+.sn-btn:hover{background:light-dark(#f5ebe6,#2a2220)}
+.sn-btn:focus-visible,.sn-link:focus-visible,.sn-home:focus-visible{outline:3px solid #e3a72f;outline-offset:1px}
+.sn-burger{width:22px;height:16px;position:relative;display:block}
+.sn-burger i{position:absolute;left:0;right:0;height:2px;border-radius:2px;background:currentColor;transition:transform .2s,opacity .2s}
+.sn-burger i:nth-child(1){top:0}.sn-burger i:nth-child(2){top:7px}.sn-burger i:nth-child(3){top:14px}
+.sn-open .sn-burger i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.sn-open .sn-burger i:nth-child(2){opacity:0}
+.sn-open .sn-burger i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.sn-home{color:inherit;text-decoration:none;display:flex;align-items:center;gap:8px;border-radius:8px;padding:4px 6px 4px 2px;flex:none}
+.sn-seal{width:28px;height:28px;border-radius:6px;background:#a8201a;color:#fff;display:grid;place-items:center;font:700 15px/1 "Noto Serif SC","Songti SC",serif}
+.sn-cur{margin-left:auto;padding-right:6px;font-weight:500;font-size:14px;color:light-dark(#6b5f59,#b3a69e);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:420px){.sn-home b{display:none}}
+.sn-shade{position:fixed;inset:0;z-index:1001;background:rgba(0,0,0,.42);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.sn-drawer{position:fixed;top:0;bottom:0;left:0;z-index:1002;width:min(330px,86vw);background:light-dark(#fff,#1a1514);color:light-dark(#1d1715,#f3ece6);box-shadow:4px 0 30px rgba(0,0,0,.25);transform:translateX(-100%);visibility:hidden;transition:transform .25s ease,visibility .25s;display:flex;flex-direction:column;overflow-y:auto;font:16px/1.4 "Be Vietnam Pro",system-ui,sans-serif}
+.sn-open .sn-shade{opacity:1;visibility:visible}
+.sn-open .sn-drawer{transform:none;visibility:visible}
+.sn-head{display:flex;align-items:center;justify-content:space-between;padding:10px 8px 10px 18px;background:#a8201a;color:#fff}
+.sn-head span{font-weight:800;font-size:18px}
+.sn-head .sn-btn:hover{background:rgba(255,255,255,.15)}
+.sn-list{list-style:none;margin:0;padding:10px}
+.sn-link{display:block;padding:12px 14px;border-radius:10px;color:inherit;text-decoration:none;border-left:4px solid transparent;margin-bottom:4px}
+.sn-link:hover{background:light-dark(#faf3ef,#261f1d)}
+.sn-link b{display:block;font-weight:600;font-size:16px}
+.sn-link small{display:block;font-size:13.5px;color:light-dark(#6b5f59,#b3a69e);margin-top:2px}
+.sn-link[aria-current=page]{background:light-dark(#fbeceb,#2a1615);border-left-color:#a8201a}
+.sn-link[aria-current=page] b{color:light-dark(#a8201a,#ff7b6e)}
+.sn-foot{margin-top:auto;padding:14px 18px;font-size:13px;color:light-dark(#6b5f59,#b3a69e)}
+</style>
+<div class="sn-bar">
+ <button class="sn-btn" id="sn-btn" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="sn-drawer"><span class="sn-burger"><i></i><i></i><i></i></span></button>
+ <a class="sn-home" href="index.html"><span class="sn-seal">易</span><b>Huyền học</b></a>
+ <span class="sn-cur">Nạp âm lục thập hoa giáp</span>
+</div>
+<div class="sn-shade"></div>
+<nav class="sn-drawer" id="sn-drawer" aria-label="Các trang" aria-hidden="true">
+ <div class="sn-head"><span>Các trang</span><button class="sn-btn" id="sn-x" type="button" aria-label="Đóng menu"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
+ <ul class="sn-list"><li><a class="sn-link" href="index.html"><b>Mục lục</b><small>Trang chủ, danh sách các công cụ</small></a></li><li><a class="sn-link" href="boc-que-kinh-dich.html"><b>Bốc quẻ Kinh Dịch</b><small>Gieo xu, lập quẻ, tra 64 quẻ</small></a></li><li><a class="sn-link" href="bat-mon-than-khoa.html"><b>Bát Môn Thần Khóa</b><small>Ngày giờ tốt xấu theo cửu cung</small></a></li><li><a class="sn-link" href="nap-am.html" aria-current="page"><b>Nạp âm lục thập hoa giáp</b><small>Can chi, tứ trụ, cung mệnh</small></a></li><li><a class="sn-link" href="nap-giap-dot-ngon-tay.html"><b>Nạp giáp bấm đốt tay</b><small>Bấm tay trái ra hành của tuổi</small></a></li></ul>
+ <p class="sn-foot">Giữ tất cả các file trong cùng một thư mục để các liên kết hoạt động.</p>
+</nav>
+<script>
+(()=>{const r=document.getElementById('sn'),b=document.getElementById('sn-btn'),x=document.getElementById('sn-x'),s=r.querySelector('.sn-shade'),d=r.querySelector('.sn-drawer');
+function set(o){r.classList.toggle('sn-open',o);b.setAttribute('aria-expanded',o);d.setAttribute('aria-hidden',!o);document.documentElement.style.overflow=o?'hidden':'';
+ if(o)setTimeout(()=>(d.querySelector('[aria-current]')||d.querySelector('a')).focus(),60);else b.focus()}
+b.onclick=()=>set(!r.classList.contains('sn-open'));x.onclick=()=>set(false);s.onclick=()=>set(false);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&r.classList.contains('sn-open'))set(false)});})();
+</script>
+</div>
+
+<style>
+header{background:var(--red);color:#fff7ec;padding:28px 0 92px}
+header h1{font-size:clamp(28px,6vw,46px);font-weight:800}
+header p{margin:8px 0 0;opacity:.85;max-width:60ch}
+.form{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:-70px;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+.seg{display:flex;background:var(--card);border-radius:12px;padding:4px;gap:4px;margin-bottom:14px}
+.seg button{flex:1;min-height:44px;border:0;border-radius:9px;background:none;color:var(--ink);font:600 16px inherit;font-family:inherit;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--red);color:#fff}
+.row{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));align-items:end}
+label{display:block;font-size:14px;color:var(--mute);font-weight:600}
+input,select{width:100%;min-height:46px;margin-top:4px;padding:8px 10px;font:16px inherit;font-family:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px;color:var(--ink);font-weight:400}
+.chk input{width:22px;min-height:22px;height:22px;margin:0;accent-color:var(--red)}
+.opts{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:8px}
+.now{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:10px;background:none;color:var(--ink);font:600 15px inherit;font-family:inherit;cursor:pointer}
+.err{color:var(--Hoa);font-weight:600;margin:10px 0 0}
+.conv{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:15px;color:var(--mute)}
+.conv b{color:var(--ink)}
+.out{margin:12px 0 0;padding:12px 14px;border-radius:12px;background:var(--card);border-left:5px solid var(--gold);font-size:15px;color:var(--mute)}
+.out b{display:block;font-size:clamp(20px,4.5vw,26px);line-height:1.2;color:var(--ink);font-weight:800}
+</style>
+<header><div class="wrap">
+<p style="margin:0 0 10px"><a href="index.html" style="color:#fff7ec;font-weight:600">← Mục lục</a></p>
+<h1>Tính nạp âm lục thập hoa giáp</h1>
+<p>Nhập ngày dương lịch hoặc âm lịch cùng giờ, trang sẽ tính can chi và ngũ hành nạp âm của năm, tháng, ngày, giờ.</p>
+</div></header>
+
+<div class="wrap">
+<form class="form" id="f">
+ <div class="seg" role="group" aria-label="Loại lịch">
+  <button type="button" id="bS" aria-pressed="true">Dương lịch</button>
+  <button type="button" id="bL" aria-pressed="false">Âm lịch</button>
+ </div>
+ <div class="row" id="solarRow">
+  <label>Ngày dương lịch<input type="date" id="sDate"></label>
+  <label>Giờ<input type="time" id="sTime"></label>
+  <button type="button" class="now" id="now1">Bây giờ</button>
+ </div>
+ <p class="out" id="toL">Ngày âm lịch<b id="toLv">—</b></p>
+ <div class="row" id="lunarRow" hidden>
+  <label>Ngày âm<select id="lD"></select></label>
+  <label>Tháng âm<select id="lM"></select></label>
+  <label>Năm âm<input type="number" id="lY" inputmode="numeric" min="1800" max="2199"></label>
+  <label>Giờ<input type="time" id="lTime"></label>
+ </div>
+ <p class="out" id="toS" hidden>Ngày dương lịch<b id="toSv">—</b></p>
+ <div class="opts">
+  <label class="chk" id="leapWrap" hidden><input type="checkbox" id="lLeap"> Tháng nhuận</label>
+  <label class="chk"><input type="checkbox" id="ty23" checked> Giờ 23h–24h tính sang ngày hôm sau</label>
+ </div>
+ <p class="err" id="err" hidden></p>
+ <p class="conv" id="conv"></p>
+</form>
+</div>
+
+<style>
+.res{padding:26px 0 8px}
+.res h2{font-size:clamp(22px,4vw,30px);margin-bottom:14px}
+.pillars{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))}
+.p{border-radius:16px;padding:16px;background:var(--card);border-top:6px solid var(--c);display:grid;gap:2px}
+.p .k{font-size:14px;color:var(--mute);font-weight:600}
+.p .cc{font-size:30px;font-weight:800;line-height:1.1}
+.p .na{font-size:20px;font-weight:800;color:var(--c);margin-top:6px}
+.p .y{font-size:15px;color:var(--mute)}
+.p .el{display:inline-block;margin-top:8px;padding:2px 12px;border-radius:99px;background:var(--c);color:var(--bg);font-weight:800;font-size:15px;justify-self:start}
+.p .sub{font-size:14px;color:var(--mute);margin-top:8px}
+.menh{margin-top:12px;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))}
+.menh div{border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.menh b{font-size:20px}
+.note{font-size:14px;color:var(--mute);max-width:75ch}
+</style>
+<section class="wrap res" aria-live="polite">
+ <h2 id="title">Kết quả</h2>
+ <div class="pillars" id="pillars"></div>
+ <div class="menh" id="menh"></div>
+ <p class="note">Năm và tháng tính theo âm lịch Việt Nam (múi giờ UTC+7): năm đổi vào mùng 1 Tết, tháng Giêng là tháng Dần, tháng nhuận dùng can chi của tháng chính. Cung mệnh nam/nữ tính theo năm âm lịch.</p>
+</section>
+
+<style>
+.tbl{padding:18px 0 48px}
+.tbl h2{font-size:clamp(22px,4vw,30px);margin-bottom:6px}
+.grid{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));margin-top:12px}
+.g{border-left:5px solid var(--c);background:var(--card);border-radius:10px;padding:8px 12px;font-size:15px}
+.g b{color:var(--c)}
+.g.on{outline:3px solid var(--gold)}
+.g span{color:var(--mute);font-size:14px}
+</style>
+<section class="wrap tbl">
+ <h2>Bảng 60 hoa giáp – 30 nạp âm</h2>
+ <p class="note">Mỗi nạp âm ứng với một cặp can chi liền nhau. Ô viền vàng là các can chi có trong kết quả ở trên.</p>
+ <div class="grid" id="grid"></div>
+</section>
+
+<script>
+{
+const CAN=["Giáp","Ất","Bính","Đinh","Mậu","Kỷ","Canh","Tân","Nhâm","Quý"];
+const CHI=["Tý","Sửu","Dần","Mão","Thìn","Tỵ","Ngọ","Mùi","Thân","Dậu","Tuất","Hợi"];
+const NA=[["Hải Trung Kim","Vàng trong biển"],["Lư Trung Hỏa","Lửa trong lò"],["Đại Lâm Mộc","Gỗ rừng già"],["Lộ Bàng Thổ","Đất đường đi"],["Kiếm Phong Kim","Vàng mũi kiếm"],["Sơn Đầu Hỏa","Lửa trên núi"],["Giản Hạ Thủy","Nước cuối khe"],["Thành Đầu Thổ","Đất trên thành"],["Bạch Lạp Kim","Vàng chân đèn"],["Dương Liễu Mộc","Gỗ cây dương"],["Tuyền Trung Thủy","Nước trong suối"],["Ốc Thượng Thổ","Đất nóc nhà"],["Tích Lịch Hỏa","Lửa sấm sét"],["Tùng Bách Mộc","Gỗ tùng bách"],["Trường Lưu Thủy","Nước chảy mạnh"],["Sa Trung Kim","Vàng trong cát"],["Sơn Hạ Hỏa","Lửa dưới núi"],["Bình Địa Mộc","Gỗ đồng bằng"],["Bích Thượng Thổ","Đất tò vò"],["Kim Bạch Kim","Vàng pha bạc"],["Phú Đăng Hỏa","Lửa đèn to"],["Thiên Hà Thủy","Nước trên trời"],["Đại Trạch Thổ","Đất nền nhà"],["Thoa Xuyến Kim","Vàng trang sức"],["Tang Đố Mộc","Gỗ cây dâu"],["Đại Khê Thủy","Nước khe lớn"],["Sa Trung Thổ","Đất pha cát"],["Thiên Thượng Hỏa","Lửa trên trời"],["Thạch Lựu Mộc","Gỗ cây lựu"],["Đại Hải Thủy","Nước biển lớn"]];
+const HANH={Kim:"Kim",Mộc:"Moc",Thủy:"Thuy",Hỏa:"Hoa",Thổ:"Tho"};
+const CANH=["Mộc","Mộc","Hỏa","Hỏa","Thổ","Thổ","Kim","Kim","Thủy","Thủy"];
+const CHIH=["Thủy","Thổ","Mộc","Mộc","Thổ","Hỏa","Hỏa","Thổ","Kim","Kim","Thổ","Thủy"];
+const QUAI={1:"Khảm Thủy",2:"Khôn Thổ",3:"Chấn Mộc",4:"Tốn Mộc",6:"Càn Kim",7:"Đoài Kim",8:"Cấn Thổ",9:"Ly Hỏa"};
+const TZ=7, I=Math.floor, PI=Math.PI;
+const $=id=>document.getElementById(id);
+
+/* ---- Âm lịch: thuật toán Hồ Ngọc Đức ---- */
+function jdFromDate(d,m,y){const a=I((14-m)/12),yy=y+4800-a,mm=m+12*a-3;let jd=d+I((153*mm+2)/5)+365*yy+I(yy/4)-I(yy/100)+I(yy/400)-32045;if(jd<2299161)jd=d+I((153*mm+2)/5)+365*yy+I(yy/4)-32083;return jd}
+function jdToDate(jd){let b,c;if(jd>2299160){const a=jd+32044;b=I((4*a+3)/146097);c=a-I(b*146097/4)}else{b=0;c=jd+32082}const d=I((4*c+3)/1461),e=c-I(1461*d/4),m=I((5*e+2)/153);return[e-I((153*m+2)/5)+1,m+3-12*I(m/10),b*100+d-4800+I(m/10)]}
+function newMoon(k){const T=k/1236.85,T2=T*T,T3=T2*T,dr=PI/180,s=Math.sin;let Jd1=2415020.75933+29.53058868*k+0.0001178*T2-0.000000155*T3;Jd1+=0.00033*s((166.56+132.87*T-0.009173*T2)*dr);const M=359.2242+29.10535608*k-0.0000333*T2-0.00000347*T3,Mpr=306.0253+385.81691806*k+0.0107306*T2+0.00001236*T3,F=21.2964+390.67050646*k-0.0016528*T2-0.00000239*T3;let C1=(0.1734-0.000393*T)*s(M*dr)+0.0021*s(2*dr*M);C1=C1-0.4068*s(Mpr*dr)+0.0161*s(dr*2*Mpr);C1-=0.0004*s(dr*3*Mpr);C1+=0.0104*s(dr*2*F)-0.0051*s(dr*(M+Mpr));C1=C1-0.0074*s(dr*(M-Mpr))+0.0004*s(dr*(2*F+M));C1=C1-0.0004*s(dr*(2*F-M))-0.0006*s(dr*(2*F+Mpr));C1+=0.0010*s(dr*(2*F-Mpr))+0.0005*s(dr*(2*Mpr+M));const dt=T<-11?0.001+0.000839*T+0.0002261*T2-0.00000845*T3-0.000000081*T*T3:-0.000278+0.000265*T+0.000262*T2;return Jd1+C1-dt}
+function sunLong(jdn){const T=(jdn-2451545)/36525,T2=T*T,dr=PI/180,M=357.5291+35999.0503*T-0.0001559*T2-0.00000048*T*T2,L0=280.46645+36000.76983*T+0.0003032*T2;let DL=(1.9146-0.004817*T-0.000014*T2)*Math.sin(dr*M);DL+=(0.019993-0.000101*T)*Math.sin(dr*2*M)+0.00029*Math.sin(dr*3*M);let L=(L0+DL)*dr;return L-PI*2*I(L/(PI*2))}
+const getSun=(dn)=>I(sunLong(dn-0.5-TZ/24)/PI*6);
+const getNM=(k)=>I(newMoon(k)+0.5+TZ/24);
+function month11(y){const off=jdFromDate(31,12,y)-2415021,k=I(off/29.530588853);let nm=getNM(k);if(getSun(nm)>=9)nm=getNM(k-1);return nm}
+function leapOff(a11){const k=I((a11-2415021.076998695)/29.530588853+0.5);let last,i=1,arc=getSun(getNM(k+i));do{last=arc;i++;arc=getSun(getNM(k+i))}while(arc!=last&&i<14);return i-1}
+function s2l(d,m,y){const dn=jdFromDate(d,m,y),k=I((dn-2415021.076998695)/29.530588853);let ms=getNM(k+1);if(ms>dn)ms=getNM(k);let a11=month11(y),b11=a11,ly;if(a11>=ms){ly=y;a11=month11(y-1)}else{ly=y+1;b11=month11(y+1)}const ld=dn-ms+1,diff=I((ms-a11)/29);let leap=0,lm=diff+11;if(b11-a11>365){const lo=leapOff(a11);if(diff>=lo){lm=diff+10;if(diff==lo)leap=1}}if(lm>12)lm-=12;if(lm>=11&&diff<4)ly-=1;return{d:ld,m:lm,y:ly,leap}}
+function l2s(ld,lm,ly,leap){let a11,b11;if(lm<11){a11=month11(ly-1);b11=month11(ly)}else{a11=month11(ly);b11=month11(ly+1)}const k=I(0.5+(a11-2415021.076998695)/29.530588853);let off=lm-11;if(off<0)off+=12;if(b11-a11>365){const lo=leapOff(a11);let lpm=lo-2;if(lpm<0)lpm+=12;if(leap&&lm!=lpm)return null;if(leap||off>=lo)off+=1}else if(leap)return null;const st=getNM(k+off);return{jd:st+ld-1,len:getNM(k+off+1)-st}}
+function leapMonthOf(y){for(let m=1;m<=12;m++)if(l2s(1,m,y,1))return m;return 0}
+
+/* ---- Can chi & nạp âm ---- */
+const idx60=(c,z)=>((6*c-5*z)%60+60)%60;
+function napAm(c,z){const n=NA[I(idx60(c,z)/2)];return{name:n[0],mean:n[1],hanh:n[0].split(" ").pop()}}
+const fmt=(a)=>String(a[0]).padStart(2,"0")+"/"+String(a[1]).padStart(2,"0")+"/"+a[2];
+const THU=["Chủ nhật","Thứ hai","Thứ ba","Thứ tư","Thứ năm","Thứ sáu","Thứ bảy"];
+const GIOTEN=["23h–1h","1h–3h","3h–5h","5h–7h","7h–9h","9h–11h","11h–13h","13h–15h","15h–17h","17h–19h","19h–21h","21h–23h"];
+
+let mode="S";
+function setMode(m){mode=m;$("bS").setAttribute("aria-pressed",m=="S");$("bL").setAttribute("aria-pressed",m=="L");$("solarRow").hidden=m!="S";$("lunarRow").hidden=m!="L";$("toL").hidden=m!="S";$("toS").hidden=m!="L";
+ if(m=="L"){const r=read();if(r){$("lY").value=r.lun.y;$("lM").value=r.lun.m;fillDays(r.lun.d);$("lLeap").checked=!!r.lun.leap;$("lTime").value=$("sTime").value}}
+ else{const r=read(true);if(r){const s=jdToDate(r.jd);$("sDate").value=s[2]+"-"+String(s[1]).padStart(2,"0")+"-"+String(s[0]).padStart(2,"0");$("sTime").value=$("lTime").value}}
+ update()}
+function fillDays(keep){const y=+$("lY").value,m=+$("lM").value,lp=$("lLeap").checked;const r=y&&m?l2s(1,m,y,lp?1:0):null;const n=r?r.len:30;const v=keep||+$("lD").value||1;$("lD").innerHTML=Array.from({length:n},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join("");$("lD").value=Math.min(v,n);
+ const lm=y?leapMonthOf(y):0;$("leapWrap").hidden=!(lm&&lm==m);if($("leapWrap").hidden)$("lLeap").checked=false}
+$("lM").innerHTML=Array.from({length:12},(_,i)=>`<option value="${i+1}">Tháng ${i+1}${i==0?" (Giêng)":i==10?" (Một)":i==11?" (Chạp)":""}</option>`).join("");
+
+function read(fromLunar){
+ const lun=fromLunar??(mode=="L");
+ if(lun){const y=+$("lY").value,m=+$("lM").value,d=+$("lD").value,lp=$("lLeap").checked?1:0;if(!y||y<1800||y>2199)return null;const r=l2s(d,m,y,lp);if(!r||d>r.len)return null;const t=$("lTime").value||"12:00";return{jd:r.jd,lun:{d,m,y,leap:lp},t}}
+ const v=$("sDate").value;if(!v)return null;const[y,m,d]=v.split("-").map(Number);if(y<1800||y>2199)return null;const t=$("sTime").value||"12:00";return{jd:jdFromDate(d,m,y),lun:s2l(d,m,y),t}}
+
+function card(k,c,z,sub){const n=napAm(c,z),cl=HANH[n.hanh];return`<div class="p" style="--c:var(--${cl})"><span class="k">${k}</span><span class="cc">${CAN[c]} ${CHI[z]}</span><span class="na">${n.name}</span><span class="y">${n.mean}</span><span class="el">Hành ${n.hanh}</span><span class="sub">Can ${CAN[c]} (${CANH[c]}) · Chi ${CHI[z]} (${CHIH[z]})${sub?"<br>"+sub:""}</span></div>`}
+
+function update(){
+ const r=read();$("err").hidden=!!r;
+ if(!r){$("toLv").textContent=$("toSv").textContent="—";$("err").textContent=mode=="L"?"Ngày âm lịch không hợp lệ (năm 1800–2199, kiểm tra tháng nhuận/ngày 30).":"Hãy chọn ngày trong khoảng năm 1800–2199.";return}
+ const[hh,mi]=r.t.split(":").map(Number),L=r.lun,s=jdToDate(r.jd);
+ const late=hh==23&&$("ty23").checked,djd=r.jd+(late?1:0);
+ const yc=(L.y+6)%10,yz=(L.y+8)%12,mc=(L.y*12+L.m+3)%10,mz=(L.m+1)%12,dc=(djd+9)%10,dz=(djd+1)%12,hz=I((hh+1)/2)%12,hc=(dc%5*2+hz)%10;
+ const ls=`${String(L.d).padStart(2,"0")}/${String(L.m).padStart(2,"0")}${L.leap?" (nhuận)":""}/${L.y}`,ss=`${THU[(r.jd+1)%7]}, ${fmt(s)}`;
+ $("toLv").textContent=`${ls} · năm ${CAN[(L.y+6)%10]} ${CHI[(L.y+8)%12]}`;
+ $("toSv").textContent=ss;
+ $("conv").innerHTML=`Dương lịch: <b>${ss}</b> · Âm lịch: <b>${ls}</b> · Giờ <b>${String(hh).padStart(2,"0")}:${String(mi).padStart(2,"0")}</b>`;
+ $("title").textContent=`Tứ trụ: ${CAN[hc]} ${CHI[hz]} · ${CAN[dc]} ${CHI[dz]} · ${CAN[mc]} ${CHI[mz]} · ${CAN[yc]} ${CHI[yz]}`;
+ $("pillars").innerHTML=card("Năm",yc,yz,"Năm âm lịch "+L.y)+card("Tháng",mc,mz,"Tháng "+L.m+(L.leap?" nhuận":"")+" âm lịch")+card("Ngày",dc,dz,late?"Đã tính sang ngày hôm sau (giờ Tý)":"")+card("Giờ",hc,hz,"Giờ "+CHI[hz]+" ("+GIOTEN[hz]+")");
+ const r9=L.y%9;let mn=(11-r9)%9||9,fn=(r9+4)%9||9;
+ $("menh").innerHTML=`<div><span class="note">Cung mệnh nam (năm ${L.y})</span><br><b>${mn==5?"Khôn Thổ":QUAI[mn]}</b></div><div><span class="note">Cung mệnh nữ (năm ${L.y})</span><br><b>${fn==5?"Cấn Thổ":QUAI[fn]}</b></div>`;
+ const on=new Set([idx60(yc,yz),idx60(mc,mz),idx60(dc,dz),idx60(hc,hz)]);
+ for(const g of document.querySelectorAll(".g"))g.classList.toggle("on",on.has(+g.dataset.a)||on.has(+g.dataset.a+1));
+}
+
+$("grid").innerHTML=NA.map((n,i)=>{const a=i*2,b=a+1,h=n[0].split(" ").pop();return`<div class="g" data-a="${a}" style="--c:var(--${HANH[h]})"><b>${n[0]}</b> <span>· ${n[1]}</span><br>${CAN[a%10]} ${CHI[a%12]} · ${CAN[b%10]} ${CHI[b%12]}</div>`}).join("");
+
+function setNow(){const d=new Date(),p=x=>String(x).padStart(2,"0");$("sDate").value=d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate());$("sTime").value=p(d.getHours())+":"+p(d.getMinutes());if(mode=="L")setMode("L");else update()}
+$("bS").onclick=()=>mode!="S"&&setMode("S");
+$("bL").onclick=()=>mode!="L"&&setMode("L");
+$("now1").onclick=setNow;
+for(const id of["sDate","sTime","lD","lTime","ty23"])$(id).addEventListener("input",update);
+for(const id of["lM","lY","lLeap"])$(id).addEventListener("input",()=>{fillDays();update()});
+$("f").addEventListener("submit",e=>e.preventDefault());
+setNow();
+}
+</script>
+</body>
+</html>
